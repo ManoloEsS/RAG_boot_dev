@@ -1,6 +1,6 @@
 import argparse
 
-from keyword_search import cleanup_text, search_command
+from keyword_search import search_command
 
 
 def main() -> None:
@@ -15,7 +15,7 @@ def main() -> None:
 
     match args.command:
         case "search":
-            results = search_command(cleanup_text(args.query))
+            results = search_command(args.query)
             print(f"Searching for: {args.query}")
             for i, r in enumerate(results, 1):
                 print(f"{i}. {r['title']}")
