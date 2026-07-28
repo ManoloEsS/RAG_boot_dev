@@ -4,11 +4,14 @@ import string
 from pathlib import Path
 from typing import TypedDict
 
+from nltk.stem import PorterStemmer
+
 DEFAULT_SEARCH_LIMIT = 5
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = os.path.join(PROJECT_ROOT, "data", "movies.json")
 STOPWORDS_PATH = os.path.join(PROJECT_ROOT, "data", "stopwords.txt")
+STEMMER = PorterStemmer()
 
 
 class Movie(TypedDict):
@@ -33,7 +36,6 @@ def load_stopwords() -> list[str]:
 
 
 STOPWORDS = load_stopwords()
-
 
 if __name__ == "__main__":
     print(STOPWORDS)

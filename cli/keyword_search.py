@@ -1,4 +1,4 @@
-from search_utils import DEFAULT_SEARCH_LIMIT, Movie, STOPWORDS, cleanup_text, load_movies
+from search_utils import DEFAULT_SEARCH_LIMIT, STEMMER, STOPWORDS, Movie, cleanup_text, load_movies
 
 
 def search_command(query: str, limit: int = DEFAULT_SEARCH_LIMIT) -> list[Movie]:
@@ -16,17 +16,14 @@ def search_command(query: str, limit: int = DEFAULT_SEARCH_LIMIT) -> list[Movie]
 
 def tokenize_text(text: str) -> list[str]:
     tokens = []
-
     for tok in text.split():
-        if tok:
-            tokens.append(tok)
+        if tok and tok not in STOPWORDS:
+            tokens.append(STEMMER.stem(tok))
     return tokens
 
 
 def token_match(processed_query: str, processed_title: str) -> bool:
     for token in tokenize_text(processed_query):
-        if token in STOPWORDS:
-            continue
         for word in tokenize_text(processed_title):
             if token in word:
                 return True
