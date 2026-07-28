@@ -1,6 +1,4 @@
-import string
-
-from search_utils import DEFAULT_SEARCH_LIMIT, Movie, load_movies
+from search_utils import DEFAULT_SEARCH_LIMIT, Movie, STOPWORDS, cleanup_text, load_movies
 
 
 def search_command(query: str, limit: int = DEFAULT_SEARCH_LIMIT) -> list[Movie]:
@@ -16,10 +14,6 @@ def search_command(query: str, limit: int = DEFAULT_SEARCH_LIMIT) -> list[Movie]
     return matches
 
 
-def cleanup_text(query: str) -> str:
-    return query.lower().translate(str.maketrans("", "", string.punctuation))
-
-
 def tokenize_text(text: str) -> list[str]:
     tokens = []
 
@@ -31,6 +25,8 @@ def tokenize_text(text: str) -> list[str]:
 
 def token_match(processed_query: str, processed_title: str) -> bool:
     for token in tokenize_text(processed_query):
+        if token in STOPWORDS:
+            continue
         for word in tokenize_text(processed_title):
             if token in word:
                 return True
